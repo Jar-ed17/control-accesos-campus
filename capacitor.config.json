@@ -1,0 +1,6 @@
+{
+  "appId": "com.unipark.app",
+  "appName": "uniPark",
+  "webDir": "dist",
+  "bundledWebRuntime": false
+}

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniPark | Control Inteligente</title>
+    <!-- CSS Maestro -->
+    <link rel="stylesheet" href="css/styles.css">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="dashboard-layout">
+
+<nav class="desktop-nav">
+    <div class="logo">
+        <span>UP</span> UniPark
+    </div>
+    
+    <div class="nav-menu-container">
+        <a href="index.html" class="nav-btn-blue">Inicio</a>
+
+        <a href="#main-footer" class="nav-text" onclick="highlightFooter()">Contacto</a>
+        
+        <a href="invitado-registro.html" class="nav-text">Invitados</a>
+
+        <a href="login.html" class="nav-btn-gray">Iniciar Sesión</a>
+    </div>
+</nav>
+
+    <!-- HERO SECTION -->
+    <div class="container">
+        <section class="hero-section" style="display: flex; align-items: center; justify-content: space-between; min-height: 70vh; gap: 40px;">
+            <div class="hero-text" style="flex: 1;">
+                <div style="text-transform: uppercase; color: var(--primary); font-weight: bold; margin-bottom: 10px; letter-spacing: 1px;">
+                    Innovación en tu Campus
+                </div>
+                <h1 style="font-size: 3rem; line-height: 1.2; margin-bottom: 20px;">Gestión Vehicular Inteligente</h1>
+                <p style="font-size: 1.1rem; color: var(--text-muted); margin-bottom: 30px;">
+                    UniPark optimiza el flujo de entrada y salida del campus mediante tecnología QR dinámica. 
+                    Gestiona estudiantes, docentes, directivos e invitados en una sola plataforma segura.
+                </p>
+                
+                <div style="display: flex; gap: 15px; flex-wrap: wrap; justify-content: flex-start;">
+                    <a href="login.html" class="cta-button" style="text-decoration: none;">
+                        Acceso Usuarios
+                    </a>
+                    <a href="invitado-registro.html" style="text-decoration: none;" class="cta-button" style="background: transparent; border: 2px solid var(--primary); color: var(--primary);">
+                        Pase Invitado
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-image" style="flex: 1; display: flex; justify-content: center;">
+                <img src="img/parkeo.png" alt="Control de Acceso UniPark" onerror="this.src='https://placehold.co/600x400?text=UniPark+System'" style="max-width: 100%; border-radius: 20px; box-shadow: var(--shadow);">
+            </div>
+        </section>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="main-footer" id="main-footer">
+        <div class="social-icons">
+            <a href="#" class="social-icon tiktok"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="#" class="social-icon insta"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="social-icon fb"><i class="fa-brands fa-facebook-f"></i></a>
+        </div>
+        <p class="footer-copy">
+            © 2025 UniPark | Todos los derechos reservados.
+        </p>
+    </footer>
+
+    <script>
+        function highlightFooter() {
+            const footer = document.getElementById('main-footer');
+            footer.classList.remove('footer-highlight');
+            void footer.offsetWidth; // Trigger reflow
+            footer.classList.add('footer-highlight');
+        }
+    </script>
+
+</body>
+</html>     

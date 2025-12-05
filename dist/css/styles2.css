@@ -1,0 +1,832 @@
+/* =========================================
+   1. VARIABLES Y RESET
+   ========================================= */
+:root {
+    --primary: #0044ff;       /* Azul eléctrico principal */
+    --primary-dark: #0033cc;  /* Azul oscuro hover */
+    --secondary: #002a80;     /* Azul marino header */
+    --accent: #00d4ff;        /* Cian para detalles */
+    --bg-body: #f4f6f9;       /* Fondo gris suave */
+    --bg-card: #ffffff;       /* Blanco tarjetas */
+    --nav-bg: #1e1e24;        /* Fondo oscuro para Navbars */
+    --text-main: #333333;
+    --text-light: #ffffff;    /* Texto blanco para navs */
+    --text-muted: #666666;
+    --danger: #d32f2f;
+    --success: #2e7d32;
+    --radius: 10px;
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    
+    /* Variables Footer */
+    --footer-bg: #1f1f1f;
+    --footer-text: #cccccc;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* =========================================
+   2. LAYOUTS
+   ========================================= */
+.centered-layout {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    width: 100%;
+    padding: 20px;
+}
+
+.dashboard-layout {
+    display: block;
+    padding-top: 80px; /* Espacio para navbar desktop */
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* =========================================
+   3. NAVBAR RESPONSIVO (CORREGIDO FINAL)
+   ========================================= */
+
+/* --- 3.1 Estructura General --- */
+.desktop-nav {
+    display: flex !important; /* Siempre visible */
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--nav-bg);
+    padding: 12px 30px;
+    position: fixed;
+    top: 0; left: 0; width: 100%;
+    z-index: 1000;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    height: 75px; /* Altura fija para estabilidad */
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo span {
+    background: var(--primary);
+    padding: 2px 8px;
+    border-radius: 6px;
+}
+
+/* Ocultamos navegación vieja móvil */
+.mobile-nav { display: none !important; }
+
+/* --- 3.2 ESTILOS DE LOS BOTONES (La clave) --- */
+
+/* A. BOTÓN LOGIN (Azul Sólido - Como en Home) */
+.btn-login-nav {
+    background-color: var(--primary); /* Azul */
+    color: white !important;
+    padding: 10px 25px;
+    border-radius: 50px; /* Pastilla completa */
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: none;
+    box-shadow: 0 4px 10px rgba(0, 68, 255, 0.3);
+}
+.btn-login-nav:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+/* B. BOTÓN LOGOUT (Borde Rojo - Como en Dashboard Desktop) */
+.btn-logout-nav {
+    background-color: rgba(255, 255, 255, 0.05); /* Fondo oscuro sutil */
+    color: #ff6b6b;
+    border: 1px solid #ff6b6b; /* Borde Rojo */
+    padding: 8px 20px;
+    border-radius: 50px; /* Óvalo */
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.btn-logout-nav:hover {
+    background-color: #ff6b6b;
+    color: white;
+    box-shadow: 0 0 15px rgba(255, 107, 107, 0.4);
+}
+
+/* C. BOTÓN CAMPANA (Admin) */
+.btn-nav-icon {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px; /* Cuadrado redondeado */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s;
+}
+
+/* --- 3.3 AJUSTES PARA MÓVIL (< 768px) --- */
+@media (max-width: 768px) {
+    
+    .desktop-nav {
+        padding: 0 15px; /* Menos padding lateral */
+        height: 70px;
+    }
+
+    .logo { font-size: 1.2rem; }
+    .logo small { display: none !important; } /* Ocultar roles largos */
+
+    /* Contenedor derecho (Botones) */
+    .desktop-nav > div:last-child, 
+    .d-flex.align-items-center {
+        display: flex;
+        gap: 8px !important;
+    }
+
+    /* Transformación del Botón Logout para Móvil (Cuadrado con Icono) */
+    .btn-logout-nav {
+        padding: 0;
+        width: 40px;   /* Ancho fijo cuadrado */
+        height: 40px;  /* Alto fijo cuadrado */
+        justify-content: center;
+        border-radius: 8px; /* Bordes redondeados pero cuadrado (como la foto) */
+        background-color: rgba(255, 255, 255, 0.1); /* Fondo grisaseo */
+        border: 1px solid rgba(255, 107, 107, 0.5);
+    }
+
+    .btn-logout-nav span {
+        display: none; /* Oculta el texto "Cerrar Sesión" */
+    }
+    
+    .btn-logout-nav i {
+        margin: 0;
+        font-size: 1.1rem; /* Icono visible */
+    }
+
+    /* Ajuste botón Login en móvil (más pequeño) */
+    .btn-login-nav {
+        padding: 8px 15px;
+        font-size: 0.9rem;
+    }
+}
+/* =========================================
+   4. LANDING PAGE
+   ========================================= */
+.hero-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 70vh;
+    gap: 40px;
+    margin-bottom: 50px;
+}
+
+.hero-text {
+    flex: 1;
+    max-width: 500px;
+}
+
+.hero-text h1 {
+    font-size: 3rem;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    color: #1a1a2e;
+}
+
+.hero-text p {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    margin-bottom: 30px;
+}
+
+.hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.hero-image img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease;
+}
+.hero-image img:hover {
+    transform: scale(1.02);
+}
+
+.cta-button {
+    background: var(--primary);
+    color: white;
+    padding: 15px 40px;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 10px 20px rgba(0, 68, 255, 0.2);
+    transition: transform 0.2s;
+}
+
+.cta-button:hover {
+    transform: translateY(-3px);
+    background: var(--primary-dark);
+}
+
+/* =========================================
+   5. LOGIN STYLES
+   ========================================= */
+.login-logo {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.login-logo span {
+    background: var(--primary);
+    color: white;
+    padding: 4px 14px;
+    border-radius: 8px;
+    font-size: 1.6rem;
+    display: inline-block;
+    box-shadow: 0 4px 10px rgba(0,68,255,0.3);
+}
+
+.btn-login {
+    width: 100%;
+    background: var(--primary);
+    color: white;
+    padding: 15px;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 10px 20px rgba(0, 68, 255, 0.2);
+    transition: transform 0.2s, background 0.3s;
+    margin-top: 10px;
+}
+
+.btn-login:hover {
+    transform: translateY(-3px);
+    background: var(--primary-dark);
+    box-shadow: 0 15px 25px rgba(0, 68, 255, 0.3);
+}
+
+/* =========================================
+   6. FOOTER
+   ========================================= */
+.main-footer {
+    background-color: var(--footer-bg);
+    color: var(--footer-text);
+    padding: 50px 20px 100px 20px;
+    text-align: center;
+    font-size: 0.9rem;
+    margin-top: auto;
+    position: relative;
+    border-top: 2px solid transparent;
+}
+
+@keyframes glowFooter {
+    0% { box-shadow: 0 0 0 rgba(0, 0, 0, 0); border-top-color: transparent; }
+    20% { box-shadow: 0 -10px 40px rgba(255, 215, 0, 0.6); border-top-color: #FFD700; background-color: #2a2a2a; }
+    100% { box-shadow: 0 0 0 rgba(0, 0, 0, 0); border-top-color: transparent; background-color: var(--footer-bg); }
+}
+
+.footer-highlight {
+    animation: glowFooter 2s ease-out;
+}
+
+.social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.social-icon {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #333;
+    color: white;
+    border-radius: 10px;
+    font-size: 1.3rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.social-icon:hover { transform: translateY(-3px); }
+
+.footer-copy {
+    margin-bottom: 15px;
+    line-height: 1.6;
+    opacity: 0.8;
+}
+
+/* =========================================
+   7. RESPONSIVIDAD (CORRECCIÓN DASHBOARDS)
+   ========================================= */
+@media (max-width: 768px) {
+    
+    /* 1. FORZAR que la barra se vea en Dashboards */
+    .desktop-nav { 
+        display: flex !important;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 70px; /* Altura fija para móvil */
+        padding: 0 15px;
+        z-index: 1000;
+        background-color: var(--nav-bg);
+        justify-content: space-between; /* Logo a la izq, Botón a la der */
+        align-items: center;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+
+    /* 2. OCULTAR la navegación flotante inferior (si existiera) */
+    .mobile-nav { display: none !important; }
+    
+    /* 3. EMPUJAR el contenido para que no lo tape la barra */
+    .dashboard-layout { 
+        padding-top: 90px !important; /* 70px de barra + 20px de espacio */
+    }
+
+    /* Ajustes Landing Page (se mantienen igual) */
+    .hero-section {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding-top: 20px;
+    }
+    .hero-text h1 { font-size: 2.2rem; }
+    .hero-image img { max-width: 90%; margin-bottom: 30px; }
+
+    /* Ajuste del Logo para que quepa bien */
+    .logo { 
+        font-size: 1.2rem; 
+    }
+    .logo small { 
+        display: none !important; /* Oculta el texto pequeño ("Seguridad") si falta espacio */
+    }
+}
+
+/* =========================================
+   8. COMPONENTES GLOBALES
+   ========================================= */
+.card {
+    background: var(--bg-card);
+    padding: 40px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    width: 100%;
+    margin-bottom: 20px;
+}
+.login-card { max-width: 400px; text-align: center; margin: auto;}
+header.main-header { background: var(--secondary); color: white; padding: 20px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-bottom: 30px; }
+header h1 { font-size: 1.5rem; font-weight: 600; margin: 0; }
+input, select { width: 100%; padding: 14px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: var(--radius); font-size: 1rem; background-color: #fafafa; transition: all 0.3s ease; }
+input:focus, select:focus { border-color: var(--primary); background-color: #fff; outline: none; box-shadow: 0 0 0 4px rgba(0, 68, 255, 0.1); }
+.btn { width: 100%; background-color: var(--primary); color: white; padding: 14px; border: none; border-radius: var(--radius); cursor: pointer; font-size: 1rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; transition: background 0.3s, transform 0.1s; display: inline-block; text-align: center; }
+.btn:hover { background-color: var(--primary-dark); }
+.msg-error { color: var(--danger); font-weight: bold; margin-top: 15px; font-size: 0.9rem; }
+.msg-success { color: var(--success); font-weight: bold; margin-top: 15px; font-size: 0.9rem; }
+.table-responsive { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #eee; }
+th { background-color: #f1f3f5; font-weight: 600; color: var(--text-main); }
+
+/* =========================================
+   9. ESTILOS UNIFICADOS DE DASHBOARDS
+   (Estudiante, Profesor, Director) - NUEVO
+   ========================================= */
+
+body.dashboard-bg {
+    background-color: var(--bg-body);
+    min-height: 100vh;
+}
+
+/* Tarjeta de Perfil Unificada */
+.profile-card {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 30px;
+    margin-bottom: 30px;
+    text-align: center;
+    border-top: 5px solid var(--primary); 
+    transition: transform 0.3s ease;
+}
+
+.profile-card:hover {
+    transform: translateY(-5px);
+}
+
+.profile-icon {
+    font-size: 3rem;
+    color: var(--secondary);
+    margin-bottom: 15px;
+    background: #eef2ff;
+    width: 80px;
+    height: 80px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+/* Contenedor de Información (Donde JS inyecta los <p>) */
+.info-data-box {
+    text-align: left;
+    background-color: #f8f9fa;
+    padding: 20px;
+    border-radius: 8px;
+    margin: 20px 0;
+    border-left: 4px solid var(--accent);
+}
+
+.info-data-box p {
+    margin-bottom: 8px;
+    font-size: 1rem;
+    color: var(--text-main);
+    border-bottom: 1px solid #eee;
+    padding-bottom: 5px;
+}
+
+.info-data-box p:last-child {
+    border-bottom: none;
+}
+
+.info-data-box b {
+    color: var(--secondary);
+    font-weight: 600;
+    margin-right: 5px;
+}
+
+/* Contenedor del QR */
+.qr-display-area {
+    background: white;
+    padding: 15px;
+    border: 2px dashed #ccc;
+    border-radius: 12px;
+    display: inline-block;
+    margin: 20px auto;
+    width: fit-content; 
+}
+
+/* Tarjeta de Cupos / Disponibilidad */
+.status-card {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 30px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+.cupos-number {
+    font-size: 4rem;
+    font-weight: 800;
+    color: var(--primary);
+    line-height: 1;
+    margin: 15px 0;
+}
+
+.status-label {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+/* Botón de Regenerar (Estilo específico) */
+.btn-refresh {
+    background-color: var(--secondary);
+    color: white;
+    width: auto;
+    padding: 10px 25px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 30px;
+}
+.btn-refresh:hover {
+    background-color: var(--primary);
+}
+
+/* =========================================
+   ESTILO BOTÓN CERRAR SESIÓN (PROFESIONAL)
+   ========================================= */
+.btn-logout-nav {
+    /* Diseño Base */
+    background-color: rgba(255, 255, 255, 0.05); /* Fondo muy sutil */
+    color: #ff6b6b; /* Rojo suave pero legible */
+    border: 1px solid rgba(255, 107, 107, 0.3); 
+    
+    /* Geometría */
+    padding: 8px 20px;
+    border-radius: 8px; /* Bordes suaves, NO redondos */
+    
+    /* Tipografía y Flex */
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px; 
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Efecto Hover */
+.btn-logout-nav:hover {
+    background-color: #d32f2f; /* Rojo sólido */
+    color: white;              
+    border-color: #d32f2f;
+    box-shadow: 0 4px 12px rgba(211, 47, 47, 0.4); 
+    transform: translateY(-2px); 
+}
+/* =========================================
+   10. ESTILOS ESPECÍFICOS GUARDIA
+   (Scanner, Stats y Tablas)
+   ========================================= */
+
+/* --- ESCÁNER --- */
+.scanner-wrapper {
+    background: #000;
+    border-radius: 20px;
+    padding: 0;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    margin: 0 auto 20px auto;
+    max-width: 100%;
+    width: 380px; /* Ancho ideal para cámara */
+    position: relative;
+    overflow: hidden;
+    border: 4px solid #333;
+}
+
+#reader {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 16px;
+}
+
+/* Guías visuales sobre la cámara */
+.scanner-overlay {
+    position: absolute;
+    top: 20px; left: 20px; right: 20px; bottom: 20px;
+    border: 2px dashed rgba(255, 255, 255, 0.6);
+    border-radius: 12px;
+    pointer-events: none;
+    box-shadow: 0 0 0 1000px rgba(0, 0, 0, 0.3); /* Oscurece lo de afuera */
+}
+
+/* --- TARJETAS DE ESTACIONAMIENTO --- */
+.parking-card-container {
+    background: white;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    height: 100%;
+    overflow: hidden;
+}
+
+.parking-header {
+    background: var(--secondary);
+    color: white;
+    padding: 15px;
+    font-weight: 700;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.parking-body {
+    padding: 20px;
+}
+
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.stat-row:last-child {
+    border-bottom: none;
+}
+
+.stat-label {
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.stat-value {
+    font-weight: 700;
+    color: var(--text-main);
+    background: #f0f2f5;
+    padding: 2px 10px;
+    border-radius: 10px;
+}
+
+/* --- DATOS ALUMNO (Inyectado por JS) --- */
+/* Tu JS usa la clase .info, así que le damos estilo aquí */
+#datosAlumno .info {
+    font-size: 1.1rem;
+    padding: 10px;
+    background: #eef2ff;
+    border-left: 4px solid var(--primary);
+    margin-bottom: 8px;
+    border-radius: 4px;
+}
+
+/* Mensajes de Resultado */
+.result-box {
+    min-height: 50px;
+    margin-bottom: 20px;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+/* =========================================
+   11. ESTILOS ESPECÍFICOS ADMIN
+   (Panel de Solicitudes y Alertas)
+   ========================================= */
+
+/* Botón de Notificación en Navbar */
+.btn-nav-icon {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border: none;
+    position: relative;
+    padding: 8px 12px;
+    border-radius: 8px;
+    transition: all 0.3s;
+}
+.btn-nav-icon:hover {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+/* Panel de Solicitudes (Flotante Moderno) */
+#panelSolicitudes {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    width: 350px;
+    max-width: 90vw;
+    max-height: 80vh;
+    overflow-y: auto;
+    background: white; /* Blanco limpio */
+    padding: 20px;
+    border-radius: 12px;
+    z-index: 2000;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    display: none; /* JS lo activa */
+    border: 1px solid #eee;
+}
+
+/* Tarjeta de Solicitud Individual */
+.solicitud-card {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    border-left: 4px solid var(--primary);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.solicitud-card p {
+    margin: 0 0 5px 0;
+    font-size: 0.9rem;
+    color: var(--text-main);
+}
+
+.solicitud-btns {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.solicitud-btns button {
+    flex: 1;
+    border: none;
+    padding: 6px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+.btn-aceptar { background: var(--success); color: white; }
+.btn-rechazar { background: var(--danger); color: white; }
+
+/* Contenedor de Alertas Flotantes */
+#alertContainer {
+    position: fixed;
+    top: 90px;
+    right: 20px; /* Lo movemos a la derecha para no tapar el centro */
+    width: 350px;
+    z-index: 3000;
+}
+/* =========================================
+   12. ESTILOS DASHBOARD INVITADO
+   ========================================= */
+
+/* Ajuste para el Canvas generado por QRious */
+#qrCanvas {
+    max-width: 100%;
+    height: auto !important; /* Mantiene la proporción */
+    border: 1px solid #eee;
+    border-radius: 8px;
+    padding: 10px;
+    background: white;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+/* Caja de Estado (Alertas) */
+#statusBox .alert {
+    border-radius: 10px;
+    border: none;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    font-weight: 500;
+}
+
+/* Contenedor de datos inyectados */
+#datosBox p {
+    margin-bottom: 8px;
+    border-bottom: 1px solid #f0f0f0;
+    padding-bottom: 5px;
+    color: var(--text-main);
+}
+#datosBox b {
+    color: var(--secondary);
+    min-width: 100px;
+    display: inline-block;
+}
+
+/* 🔥 NECESARIO PARA QUE LA CÁMARA NATIVA SE VEA EN ANDROID */
+body.scanner-active * {
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+body.scanner-active {
+    background: transparent !important;
+}
+
+body.scanner-active .dashboard-layout {
+    display: none !important;
+}
+
+/* Responsivo para móviles */
+@media(max-width: 420px) {
+    .guard-scan-box {
+        width: 290px;
+        height: 290px;
+    }
+}
